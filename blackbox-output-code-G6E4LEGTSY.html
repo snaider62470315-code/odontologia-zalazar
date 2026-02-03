@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odontología Zalazar</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1606811951340-0c2b4c4a0d0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* Imagen de sala de odontología de Unsplash como ejemplo. Reemplaza con tu propia imagen si tienes una. */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.7); /* Fondo semi-transparente para legibilidad */
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #25D366; /* Color verde de WhatsApp */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        button:hover {
+            background-color: #128C7E;
+        }
+        form {
+            display: none; /* Oculto inicialmente */
+        }
+        form.show {
+            display: block;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        input[type="submit"] {
+            background-color: #25D366;
+            color: white;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #128C7E;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Odontología Zalazar</h1>
+        <p>Bienvenido a nuestra clínica dental. Reserve su cita fácilmente.</p>
+        <button id="reservaBtn">Reserva Cita</button>
+        <form id="formulario" action="#" method="post">
+            <input type="text" id="nombre" placeholder="Nombre" required>
+            <input type="email" id="correo" placeholder="Correo Electrónico" required>
+            <input type="tel" id="numero" placeholder="Número de Teléfono" required>
+            <input type="submit" value="Enviar a WhatsApp">
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('reservaBtn').addEventListener('click', function() {
+            document.getElementById('formulario').classList.add('show');
+        });
+
+        document.getElementById('formulario').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
+            const numero = document.getElementById('numero').value;
+            const mensaje = `Hola, soy ${nombre}. Mi correo es ${correo} y mi número es ${numero}. Me gustaría reservar una cita.`;
+            const url = `https://wa.me/943644018?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        });
+    </script>
+</body>
+</html>
